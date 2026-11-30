@@ -26,7 +26,7 @@ jobs:
           sudo ssh-keygen -A
 
           sudo /usr/sbin/sshd \
-            -D -e -p 2222 \
+            -D -e -p 2020 \
             -o PasswordAuthentication=no \
             -o KbdInteractiveAuthentication=no \
             -o PubkeyAuthentication=yes \
@@ -34,11 +34,11 @@ jobs:
             > "$RUNNER_TEMP/sshd.log" 2>&1 &
 
           for i in $(seq 1 20); do
-            nc -z 127.0.0.1 2222 && break
+            nc -z 127.0.0.1 2020 && break
             sleep 1
           done
 
-          nc -z 127.0.0.1 2222
+          nc -z 127.0.0.1 2020
 
       - name: Create reverse SSH tunnel
         env:
@@ -67,5 +67,5 @@ jobs:
             -o ExitOnForwardFailure=yes \
             -o ServerAliveInterval=30 \
             -o ServerAliveCountMax=3 \
-            -R 127.0.0.1:2222:127.0.0.1:2222 \
+            -R 127.0.0.1:2020:127.0.0.1:2020 \
             "gh-tunnel@$VPS_HOST"
